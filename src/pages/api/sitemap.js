@@ -1,4 +1,4 @@
-const SITE = 'https://shhiivvaam.ambaycapital.com';
+import { SITE } from '@/lib/site';
 
 // Served at /sitemap.xml (see rewrites in next.config.js). Routes follow the active version.
 export default function handler(req, res) {
