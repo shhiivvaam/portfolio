@@ -6,7 +6,6 @@ import profilePic from '/public/images/profile/main1.jpg'
 import AnimatedText from '@/versions/v1/components/AnimatedText';
 import Link from 'next/link';
 import { LinkArrow } from '@/versions/v1/components/Icons';
-import HireMe from '@/versions/v1/components/HireMe';
 import lightBulb from "../../../public/images/svgs/miscellaneous_icons_1.svg";
 import TransitionEffect from '@/versions/v1/components/TransitionEffect';
 
@@ -14,8 +13,8 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>shhiivvaam | Home</title>
-        <meta name="description" content="shhiivvam - portfolio website" />
+        <title>Shivam Kumar | Full Stack Developer</title>
+        <meta name="description" content="Portfolio of Shivam Kumar, a Full Stack & Mobile Developer building exceptional digital experiences." />
       </Head>
       <TransitionEffect />
       <main className='flex items-center text-dark w-full min-h-screen dark:text-light'>

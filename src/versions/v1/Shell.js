@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { SITE } from '@/lib/site';
 import { Analytics } from "@vercel/analytics/next"
 
 // Importing Font
@@ -29,17 +30,17 @@ export default function App({ Component, pageProps }) {
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://shhiivvaam.ambaycapital.com/" />
+        <meta property="og:url" content={`${SITE}/`} />
         <meta property="og:title" content="Shivam Kumar | Full Stack Developer" />
         <meta property="og:description" content="Portfolio of Shivam Kumar, a Full Stack & Mobile Developer specializing in building exceptional digital experiences." />
-        <meta property="og:image" content="/images/profile/main1.jpg" />
+        <meta property="og:image" content={`${SITE}/images/profile/main1.jpg`} />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://shhiivvaam.ambaycapital.com/" />
+        <meta property="twitter:url" content={`${SITE}/`} />
         <meta property="twitter:title" content="Shivam Kumar | Full Stack Developer" />
         <meta property="twitter:description" content="Portfolio of Shivam Kumar, a Full Stack & Mobile Developer specializing in building exceptional digital experiences." />
-        <meta property="twitter:image" content="/images/profile/main1.jpg" />
+        <meta property="twitter:image" content={`${SITE}/images/profile/main1.jpg`} />
       </Head>
       <main className={`${montserrat.variable} font-mont bg-light dark:bg-dark w-full min-h-screen `}>
         <NavBar />

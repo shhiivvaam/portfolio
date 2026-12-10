@@ -1,1 +1,1 @@
-export { default } from '@/versions/v1/Projects';
+export { default } from '@version/Projects';

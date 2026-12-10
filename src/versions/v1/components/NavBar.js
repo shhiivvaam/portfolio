@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import React, { useState } from 'react'
 import Logo from './Logo';
-import Home from '@/versions/v1/Home';
 import { useRouter } from 'next/router';
 import { TwitterIcon, GithubIcon, LinkedInIcon, LeetCodeIcon, InstagramIcon, SunIcon, MoonIcon } from './Icons';
 import { motion } from "framer-motion";
@@ -30,14 +29,9 @@ const CustomMobileLink = ({ href, title, className = "", toggle }) => {
 
     const router = useRouter();
 
-    const handleClick = () => {
-        toggle()
-        router.push(href)
-    }
-
     return (
-        <button href={href} className={`${className} relative group text-light dark:text-dark my-2`}
-            onClick={handleClick}
+        <Link href={href} className={`${className} relative group text-light dark:text-dark my-2`}
+            onClick={toggle}
             >
             {title}
             <span className={`h-[1px] inline-block bg-light absolute left-0 -bottom-0.5 
@@ -47,7 +41,7 @@ const CustomMobileLink = ({ href, title, className = "", toggle }) => {
             }>
                 &nbsp;
             </span>
-        </button>
+        </Link>
     );
 }
 
@@ -63,7 +57,8 @@ const NavBar = () => {
     return (
         <header className='px-32 py-8 font-medium w-full flex items-center justify-between dark:text-light relative z-10 lg:px-16 md:px-12 sm:px-8'>
 
-            <button className='flex-col justify-center items-center hidden lg:flex' onClick={handleClick}>
+            <button className='flex-col justify-center items-center hidden lg:flex' onClick={handleClick}
+                aria-label="Toggle menu" aria-expanded={isOpen}>
                 <span className={`bg-dark dark:bg-light block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${isOpen ? 'rotate-45 translate-y-1' : '-translate-y-0.5'}  `}></span>
                 <span className={`bg-dark dark:bg-light block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5  ${isOpen ? 'opacity-0' : 'opacity-100'} `}></span>
                 <span className={`bg-dark dark:bg-light block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${isOpen ? '-rotate-45 -translate-y-1' : 'translate-y-0.5'}  `}></span>
@@ -79,6 +74,8 @@ const NavBar = () => {
                     <motion.a
                         href="https://github.com/shhiivvaam"
                         target={"_blank"}
+                        rel="noreferrer"
+                        aria-label="GitHub"
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-6 mr-3"
@@ -88,6 +85,8 @@ const NavBar = () => {
                     <motion.a
                         href="https://twitter.com/shhiivvaam_"
                         target={"_blank"}
+                        rel="noreferrer"
+                        aria-label="Twitter"
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-6 mx-3"
@@ -97,6 +96,8 @@ const NavBar = () => {
                     <motion.a
                         href="https://www.linkedin.com/in/shhiivvaam"
                         target={"_blank"}
+                        rel="noreferrer"
+                        aria-label="LinkedIn"
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-6 mx-3"
@@ -106,6 +107,8 @@ const NavBar = () => {
                     <motion.a
                         href="https://leetcode.com/shhiivvaam/"
                         target={"_blank"}
+                        rel="noreferrer"
+                        aria-label="LeetCode"
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-6 mx-3"
@@ -115,6 +118,8 @@ const NavBar = () => {
                     <motion.a
                         href="https://www.instagram.com/shhiivvaam/"
                         target={"_blank"}
+                        rel="noreferrer"
+                        aria-label="Instagram"
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         className="w-6 ml-3"
@@ -122,6 +127,7 @@ const NavBar = () => {
                         <InstagramIcon />
                     </motion.a>
                     <button
+                        aria-label="Toggle theme"
                         onClick={() => setMode(mode === "light" ? "dark" : "light")}
                         className={`ml-5 flex items-center justify-center rounded-full p-1
                         ${mode === "light" ? "bg-dark text-light" : "bg-light text-dark"}
@@ -156,6 +162,8 @@ const NavBar = () => {
                         <motion.a
                             href="https://github.com/shhiivvaam"
                             target={"_blank"}
+                            rel="noreferrer"
+                            aria-label="GitHub"
                             whileHover={{ y: -2 }}
                             whileTap={{ scale: 0.9 }}
                             className="w-6 mr-3 sm:mx-1 bg-light rounded-full dark:bg-dark"
@@ -165,6 +173,8 @@ const NavBar = () => {
                         <motion.a
                             href="https://twitter.com/shhiivvaam_"
                             target={"_blank"}
+                            rel="noreferrer"
+                            aria-label="Twitter"
                             whileHover={{ y: -2 }}
                             whileTap={{ scale: 0.9 }}
                             className="w-6 mx-3 sm:mx-1"
@@ -174,6 +184,8 @@ const NavBar = () => {
                         <motion.a
                             href="https://www.linkedin.com/in/shhiivvaam"
                             target={"_blank"}
+                            rel="noreferrer"
+                            aria-label="LinkedIn"
                             whileHover={{ y: -2 }}
                             whileTap={{ scale: 0.9 }}
                             className="w-6 mx-3 sm:mx-1 bg-light rounded-full"
@@ -183,6 +195,8 @@ const NavBar = () => {
                         <motion.a
                             href="https://leetcode.com/shhiivvaam/"
                             target={"_blank"}
+                            rel="noreferrer"
+                            aria-label="LeetCode"
                             whileHover={{ y: -2 }}
                             whileTap={{ scale: 0.9 }}
                             className="w-6 mx-3 sm:mx-1"
@@ -192,6 +206,8 @@ const NavBar = () => {
                         <motion.a
                             href="https://www.instagram.com/shhiivvaam/"
                             target={"_blank"}
+                            rel="noreferrer"
+                            aria-label="Instagram"
                             whileHover={{ y: -2 }}
                             whileTap={{ scale: 0.9 }}
                             className="w-6 ml-3 sm:mx-1 bg-light rounded-full dark:bg-dark"
@@ -199,6 +215,7 @@ const NavBar = () => {
                             <InstagramIcon />
                         </motion.a>
                         <button
+                            aria-label="Toggle theme"
                             onClick={() => setMode(mode === "light" ? "dark" : "light")}
                             className={`ml-3 flex items-center justify-center rounded-full p-1
                             ${mode === "light" ? "bg-dark text-light" : "bg-light text-dark"}
