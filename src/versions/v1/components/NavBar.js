@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import React, { useState } from 'react'
 import Logo from './Logo';
-import Home from '@/versions/v1/Home';
 import { useRouter } from 'next/router';
 import { TwitterIcon, GithubIcon, LinkedInIcon, LeetCodeIcon, InstagramIcon, SunIcon, MoonIcon } from './Icons';
 import { motion } from "framer-motion";
